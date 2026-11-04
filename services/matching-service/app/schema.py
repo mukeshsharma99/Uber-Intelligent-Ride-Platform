@@ -12,3 +12,10 @@ class MatchResponse(BaseModel):
     ride_id: int
     driver_id: int
     message: str
+    distance_km: float
+
+
+class DriverLocationRequest(BaseModel):
+    driver_id: int
+    latitude: float
+    longitude: float
