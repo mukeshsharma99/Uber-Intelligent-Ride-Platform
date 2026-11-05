@@ -1,6 +1,6 @@
 # 🚗 Uber Intelligent Ride Platform
 
-A real-world inspired ride-hailing backend built with **Python, FastAPI, Microservices, PostgreSQL, Docker, Machine Learning, and AI**.
+A real-world inspired ride-hailing backend built with **Python, FastAPI, Microservices, PostgreSQL, Redis, Docker, Machine Learning, and AI**.
 
 ---
 
@@ -18,7 +18,7 @@ A real-world inspired ride-hailing backend built with **Python, FastAPI, Microse
 
 # 🔐 Authentication Service
 
-**Swagger:** http://127.0.0.1:8000/docs
+**Swagger:** `http://127.0.0.1:8000/docs`
 
 ### Authentication Setup
 
@@ -48,7 +48,7 @@ A real-world inspired ride-hailing backend built with **Python, FastAPI, Microse
 
 # 🚗 Rider Profile
 
-**Swagger:** http://127.0.0.1:8000/docs
+**Swagger:** `http://127.0.0.1:8000/docs`
 
 - [x] Added Rider model
 - [x] Added Rider schema
@@ -66,7 +66,7 @@ A real-world inspired ride-hailing backend built with **Python, FastAPI, Microse
 
 # 🚘 Driver Service
 
-**Swagger:** http://127.0.0.1:8001/docs
+**Swagger:** `http://127.0.0.1:8001/docs`
 
 ### Driver Service Setup
 
@@ -79,18 +79,14 @@ A real-world inspired ride-hailing backend built with **Python, FastAPI, Microse
 - [x] Connected Driver routes to Driver Service
 - [x] Tested Driver Service
 - [x] Tested Driver profile creation
-- [ ] Add JWT authentication to Driver Service
-- [ ] Add DRIVER role validation
-- [ ] Add driver availability/status
-- [ ] Add driver location tracking
 
 ---
 
 # 🚕 Ride Service
 
-**Swagger:** http://127.0.0.1:8002/docs
+**Swagger:** `http://127.0.0.1:8002/docs`
 
-## Ride Service Setup
+### Ride Service Setup
 
 - [x] Added Ride Service
 - [x] Created Ride Service application structure
@@ -104,7 +100,7 @@ A real-world inspired ride-hailing backend built with **Python, FastAPI, Microse
 - [x] Created `rides` table
 - [x] Connected Ride Service to PostgreSQL
 
-## Ride APIs
+### Ride APIs
 
 - [x] Implemented `POST /rides/`
 - [x] Tested ride creation successfully
@@ -122,54 +118,61 @@ A real-world inspired ride-hailing backend built with **Python, FastAPI, Microse
 - [x] Verified invalid transitions return HTTP `400`
 - [x] Verified successful status updates return HTTP `200`
 
-
-----
+---
 
 # 🌐 API Gateway
 
 **Technology:** NGINX  
 **Gateway Port:** `9000`
 
-## API Gateway Development Process
-
-### 1. NGINX Installation
+### NGINX Installation
 
 - [x] Downloaded and installed NGINX
 - [x] Located NGINX installation
 - [x] Verified `nginx.exe`
 - [x] Verified NGINX configuration
 
-### 2. Gateway Configuration
+### Gateway Configuration
 
 - [x] Created NGINX API Gateway configuration
 - [x] Configured gateway to listen on port `9000`
 - [x] Configured backend service upstreams
 
-----
+---
 
-## Matching Service Setup
+# 🎯 Matching Service
 
+**Swagger:** `http://127.0.0.1:8004/docs`
 
-
-**Swagger:** http://127.0.0.1:8004/docs
+### Matching Service Setup
 
 - [x] Added Matching Service
 - [x] Created Matching Service application structure
 - [x] Created `app/` directory
 - [x] Added `__init__.py`
 - [x] Added FastAPI `main.py`
+- [x] Added routes
+- [x] Added schemas
+- [x] Added matching service logic
+- [x] Added Redis connection configuration
 
-## Matching Service APIs
+### Matching Service APIs
 
 - [x] Implemented `GET /health`
 - [x] Tested health check successfully
 - [x] Implemented `POST /match`
 - [x] Tested driver matching successfully
-- [x] Added basic available-driver filtering
+- [x] Added available-driver filtering
 - [x] Added nearest-driver selection logic
+- [x] Added driver location update API
+- [x] Added driver availability API
+- [x] Added driver unavailability API
+- [x] Tested driver location update
+- [x] Tested driver availability
+- [x] Tested driver matching
 - [x] Verified `/match` response through Swagger
 
-## Redis Integration
+### Redis Integration
 
 - [x] Added Redis using Docker
 - [x] Created `uber-redis` container
@@ -178,3 +181,9 @@ A real-world inspired ride-hailing backend built with **Python, FastAPI, Microse
 - [x] Confirmed Redis returned `PONG`
 - [x] Installed Python Redis client
 - [x] Added Redis connection configuration
+- [x] Added available-driver Redis set
+- [x] Added driver location Redis GEO index
+- [x] Added driver location updates
+- [x] Added Redis GEO search
+- [x] Added nearest-driver selection using GEO distance
+- [x] Verified Redis operations
