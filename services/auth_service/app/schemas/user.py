@@ -1,20 +1,39 @@
-from typing import Literal
-from pydantic import BaseModel, EmailStr
 
+from typing import Literal
+
+from pydantic import BaseModel, EmailStr, Field
+
+
+# ==========================================
+# USER REGISTRATION SCHEMA
+# ==========================================
 
 class UserCreate(BaseModel):
 
-    username: str
+    username: str = Field(
+        min_length=3,
+        max_length=50
+    )
 
     email: EmailStr
 
-    password: str
+    password: str = Field(
+        min_length=8
+    )
 
-    role: Literal["RIDER", "DRIVER", "ADMIN"] = "RIDER"
+    role: Literal["RIDER", "DRIVER"] = "RIDER"
 
+
+# ==========================================
+# USER LOGIN SCHEMA
+# ==========================================
 
 class UserLogin(BaseModel):
 
-    username: str
+    username: str = Field(
+        min_length=1
+    )
 
-    password: str
+    password: str = Field(
+        min_length=1
+    )
