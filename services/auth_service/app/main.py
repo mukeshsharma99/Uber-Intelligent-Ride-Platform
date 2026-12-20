@@ -8,7 +8,7 @@ from services.auth_service.app.database import Base, engine
 from services.auth_service.app.models.user import User
 from services.auth_service.app.models.rider_model import Rider
 
-# Routes
+# Routes and 
 from services.auth_service.app.routes.health import (
     health_router as health_routes
 )
