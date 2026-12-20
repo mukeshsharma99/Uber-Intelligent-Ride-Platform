@@ -170,7 +170,7 @@ A real-world inspired ride-hailing backend built with **Python, FastAPI, Microse
 - [x] Tested driver location update
 - [x] Tested driver availability
 - [x] Tested driver matching
-- [x] Verified `/match` response through Swagger
+- [x] Verified `/match` response Swagger
 
 ### Redis Integration
 
@@ -187,3 +187,5 @@ A real-world inspired ride-hailing backend built with **Python, FastAPI, Microse
 - [x] Added Redis GEO search
 - [x] Added nearest-driver selection using GEO distance
 - [x] Verified Redis operations
+
+
