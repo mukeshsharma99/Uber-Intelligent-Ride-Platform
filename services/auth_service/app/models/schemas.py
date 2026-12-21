@@ -1,6 +1,5 @@
 from pydantic import BaseModel
 
-
 class RiderCreate(BaseModel):
     full_name: str
     phone: str
