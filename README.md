@@ -1,191 +1,183 @@
 # 🚗 Uber Intelligent Ride Platform
 
-A real-world inspired ride-hailing backend built with **Python, FastAPI, Microservices, PostgreSQL, Redis, Docker, Machine Learning, and AI**.
+A real-world inspired ride-hailing backend built using **Python, FastAPI, Microservices, PostgreSQL, Redis, Docker, Machine Learning, and AI**.
+
+The project aims to build a scalable ride-hailing platform with independent backend services, real-time driver matching, location tracking, authentication, and intelligent ride management.
 
 ---
 
-# 📈 Current Development Progress
+## 🛠️ Technology Stack
 
-## 🏗️ Project Foundation
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Backend Framework | FastAPI |
+| API Documentation | Swagger / OpenAPI |
+| Database | PostgreSQL |
+| ORM | SQLAlchemy |
+| Caching & Geospatial Data | Redis |
+| Authentication | JWT, Argon2 |
+| API Gateway | NGINX |
+| Containerization | Docker |
+| Version Control | Git, GitHub |
+| Future Technologies | Kafka, AWS, Machine Learning, AI |
 
-- [x] GitHub repository and project structure
-- [x] Python virtual environment
-- [x] `.gitignore`
-- [x] README
+---
+
+## 🏗️ Microservices Architecture
+
+The platform follows a microservices architecture where individual services handle specific business responsibilities.
+
+| Service | Port | Responsibility |
+|---|---:|---|
+| Authentication Service | 8000 | Registration, login, JWT authentication |
+| Driver Service | 8001 | Driver profiles and management |
+| Ride Service | 8002 | Ride creation and lifecycle management |
+| Matching Service | 8004 | Driver availability and nearest-driver matching |
+| API Gateway | 9000 | Centralized API routing |
+| Redis | 6379 | Caching, driver locations and geospatial operations |
+| PostgreSQL | 5432 | Relational database |
+
+---
+
+## 📈 Development Progress
+
+### 1. Project Foundation
+
+- [x] Created GitHub repository
+- [x] Established project structure
+- [x] Created Python virtual environment
+- [x] Configured `.gitignore`
+- [x] Created README documentation
 - [x] Initial GitHub push
 
----
+### 2. Authentication Service
 
-# 🔐 Authentication Service
+**Swagger:** http://127.0.0.1:8000/docs
 
-**Swagger:** `http://127.0.0.1:8000/docs`
-
-### Authentication Setup
-
-- [x] FastAPI & Uvicorn setup
-- [x] `/health` endpoint
-- [x] APIRouter
-- [x] PostgreSQL & SQLAlchemy
-- [x] User model and schemas
+- [x] FastAPI and Uvicorn setup
+- [x] Health check endpoint
+- [x] APIRouter configuration
+- [x] PostgreSQL integration
+- [x] SQLAlchemy models
 - [x] User registration
 - [x] Argon2 password hashing
 - [x] User login
 - [x] JWT authentication
 - [x] JWT expiration
 - [x] Bearer token authentication
-- [x] Protected `GET /auth/me`
-- [x] Verified authenticated user
-- [x] Added user `role` field
-- [x] Verified user roles in PostgreSQL
-- [x] Added protected `GET /auth/users`
-- [x] Tested `/auth/users` with JWT authentication
-- [x] Added role selection during registration
-- [x] Added default `RIDER` role
-- [x] Verified RIDER registration through Swagger
-- [x] Verified RIDER login with JWT
+- [x] Protected user profile endpoint
+- [x] User role management
+- [x] RIDER, DRIVER and ADMIN role support
+- [x] Protected users endpoint
+- [x] Tested authentication through Swagger
 
----
+### 3. Rider Profile Service
 
-# 🚗 Rider Profile
+**Swagger:** http://127.0.0.1:8000/docs
 
-**Swagger:** `http://127.0.0.1:8000/docs`
+- [x] Rider database model
+- [x] Rider schemas
+- [x] Rider profile routes
+- [x] Authenticated user integration
+- [x] RIDER role validation
+- [x] Create rider profile API
+- [x] Retrieve rider profile API
+- [x] PostgreSQL data verification
+- [x] Swagger API testing
 
-- [x] Added Rider model
-- [x] Added Rider schema
-- [x] Added Rider routes
-- [x] Connected Rider profile with authenticated user
-- [x] Added RIDER role validation
-- [x] Created protected `POST /riders/profile`
-- [x] Tested rider profile creation with JWT
-- [x] Created protected `GET /riders/profile`
-- [x] Tested rider profile retrieval with JWT
-- [x] Verified Rider data in PostgreSQL
-- [x] Verified Rider Profile APIs through Swagger
+### 4. Driver Service
 
----
+**Swagger:** http://127.0.0.1:8001/docs
 
-# 🚘 Driver Service
-
-**Swagger:** `http://127.0.0.1:8001/docs`
-
-### Driver Service Setup
-
-- [x] Added Driver Service
-- [x] Added Driver folder structure
-- [x] Added Driver model
-- [x] Created `drivers` table in PostgreSQL
-- [x] Created Driver schema
-- [x] Created Driver profile routes
-- [x] Connected Driver routes to Driver Service
-- [x] Tested Driver Service
+- [x] Created Driver Service
+- [x] Established application structure
+- [x] Created Driver model
+- [x] Created drivers database table
+- [x] Created Driver schemas
+- [x] Implemented Driver profile routes
+- [x] Connected Driver Service with PostgreSQL
 - [x] Tested Driver profile creation
 
----
+### 5. Ride Service
 
-# 🚕 Ride Service
+**Swagger:** http://127.0.0.1:8002/docs
 
-**Swagger:** `http://127.0.0.1:8002/docs`
+**Ride Management APIs**
 
-### Ride Service Setup
-
-- [x] Added Ride Service
-- [x] Created Ride Service application structure
-- [x] Created models, routes, schemas, services, and utils folders
-- [x] Added `database.py`
-- [x] Added `main.py`
+- [x] Created Ride Service
+- [x] Created application structure
+- [x] Created models, routes, schemas, services and utils
+- [x] Configured database connection
 - [x] Created Ride model
 - [x] Created Ride schema
-- [x] Started Ride Service on port `8002`
-- [x] Verified Swagger documentation
-- [x] Created `rides` table
-- [x] Connected Ride Service to PostgreSQL
-
-### Ride APIs
-
+- [x] Connected PostgreSQL
+- [x] Created rides database table
 - [x] Implemented `POST /rides/`
-- [x] Tested ride creation successfully
-- [x] Verified ride creation response
 - [x] Implemented `GET /rides/`
 - [x] Implemented `GET /rides/{ride_id}`
-- [x] Tested ride retrieval by ID
-- [x] Verified ride records in PostgreSQL
 - [x] Implemented `PATCH /rides/{ride_id}/status`
-- [x] Created `RideStatusUpdate` schema
-- [x] Added ride status validation using Pydantic
-- [x] Added ride status transition validation
-- [x] Tested valid ride status transitions
-- [x] Tested invalid ride status transitions
-- [x] Verified invalid transitions return HTTP `400`
-- [x] Verified successful status updates return HTTP `200`
+- [x] Added RideStatusUpdate schema
+- [x] Implemented ride status validation
+- [x] Implemented valid status transition checks
+- [x] Tested successful status updates
+- [x] Tested invalid status transitions
+- [x] Verified HTTP 200 and HTTP 400 responses
 
----
+### 6. API Gateway – NGINX
 
-# 🌐 API Gateway
+**Gateway:** http://127.0.0.1:9000
 
-**Technology:** NGINX  
-**Gateway Port:** `9000`
-
-### NGINX Installation
-
-- [x] Downloaded and installed NGINX
-- [x] Located NGINX installation
-- [x] Verified `nginx.exe`
-- [x] Verified NGINX configuration
-
-### Gateway Configuration
-
-- [x] Created NGINX API Gateway configuration
-- [x] Configured gateway to listen on port `9000`
+- [x] Installed NGINX
+- [x] Configured NGINX
+- [x] Created API Gateway configuration
+- [x] Configured port 9000
 - [x] Configured backend service upstreams
+- [x] Configured authentication, driver and ride service routing
 
----
+### 7. Matching Service
 
-# 🎯 Matching Service
+**Swagger:** http://127.0.0.1:8004/docs
 
-**Swagger:** `http://127.0.0.1:8004/docs`
+**Matching APIs**
 
-### Matching Service Setup
-
-- [x] Added Matching Service
-- [x] Created Matching Service application structure
-- [x] Created `app/` directory
-- [x] Added `__init__.py`
-- [x] Added FastAPI `main.py`
-- [x] Added routes
-- [x] Added schemas
-- [x] Added matching service logic
-- [x] Added Redis connection configuration
-
-### Matching Service APIs
-
+- [x] Created Matching Service
+- [x] Established application structure
+- [x] Created FastAPI application
+- [x] Created routes
+- [x] Created schemas
+- [x] Implemented matching logic
+- [x] Configured Redis connection
 - [x] Implemented `GET /health`
-- [x] Tested health check successfully
 - [x] Implemented `POST /match`
-- [x] Tested driver matching successfully
 - [x] Added available-driver filtering
-- [x] Added nearest-driver selection logic
-- [x] Added driver location update API
-- [x] Added driver availability API
-- [x] Added driver unavailability API
-- [x] Tested driver location update
+- [x] Added nearest-driver selection
+- [x] Implemented driver location update API
+- [x] Implemented driver availability API
+- [x] Implemented driver unavailability API
+- [x] Tested driver location updates
 - [x] Tested driver availability
-- [x] Tested driver matching
-- [x] Verified `/match` response Swagger
+- [x] Tested driver matching through Swagger
 
-### Redis Integration
+### 8. Redis Integration
 
-- [x] Added Redis using Docker
-- [x] Created `uber-redis` container
-- [x] Exposed Redis on port `6379`
-- [x] Verified Redis connection with `redis-cli ping`
-- [x] Confirmed Redis returned `PONG`
+**Redis:** localhost:6379
+
+**Docker Container:** `uber-redis`
+
+- [x] Created Redis Docker container
+- [x] Configured Redis port 6379
+- [x] Started Redis container
+- [x] Verified Redis connection using `redis-cli`
+- [x] Verified `PING` response (`PONG`)
 - [x] Installed Python Redis client
-- [x] Added Redis connection configuration
-- [x] Added available-driver Redis set
-- [x] Added driver location Redis GEO index
-- [x] Added driver location updates
-- [x] Added Redis GEO search
-- [x] Added nearest-driver selection using GEO distance
-- [x] Verified Redis operations
-
+- [x] Configured Redis connection in Matching Service
+- [x] Verified Python Redis connection
+- [x] Tested Redis SET and GET operations
+- [x] Tested Redis EXISTS operation
+- [x] Tested Redis expiration using EXPIRE
+- [x] Tested Redis TTL
+- [x] Tested Redis GEOADD
+- [x] Tested Redis GEOPOS
+- [x] Tested driver GPS coordinate storage
 
