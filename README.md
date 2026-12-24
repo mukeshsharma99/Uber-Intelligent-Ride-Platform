@@ -1,6 +1,6 @@
 # 🚗 Uber Intelligent Ride Platform
 
-A real-world inspired ride-hailing backend built using **Python, FastAPI, Microservices, PostgreSQL, Redis, Docker, Machine Learning, and AI**.
+A real-world inspired ride-hailing backend built using **Python, FastAPI, Microservices, PostgreSQL, Redis, Docker, WebSockets, Machine Learning, and AI**.
 
 The project aims to build a scalable ride-hailing platform with independent backend services, real-time driver matching, location tracking, authentication, and intelligent ride management.
 
@@ -13,6 +13,7 @@ The project aims to build a scalable ride-hailing platform with independent back
 | Programming Language | Python |
 | Backend Framework | FastAPI |
 | API Documentation | Swagger / OpenAPI |
+| Real-Time Communication | WebSockets |
 | Database | PostgreSQL |
 | ORM | SQLAlchemy |
 | Caching & Geospatial Data | Redis |
@@ -34,6 +35,7 @@ The platform follows a microservices architecture where individual services hand
 | Driver Service | 8001 | Driver profiles and management |
 | Ride Service | 8002 | Ride creation and lifecycle management |
 | Matching Service | 8004 | Driver availability and nearest-driver matching |
+| WebSocket Service | 8005 | Real-time communication between riders and drivers |
 | API Gateway | 9000 | Centralized API routing |
 | Redis | 6379 | Caching, driver locations and geospatial operations |
 | PostgreSQL | 5432 | Relational database |
@@ -181,3 +183,29 @@ The platform follows a microservices architecture where individual services hand
 - [x] Tested Redis GEOPOS
 - [x] Tested driver GPS coordinate storage
 
+### 9. WebSocket Service – Real-Time Communication
+
+**Service:** http://127.0.0.1:8005
+
+**Swagger:** http://127.0.0.1:8005/docs
+
+**WebSocket Endpoint:** `ws://127.0.0.1:8005/ws/{client_id}`
+
+- [x] Created WebSocket Service
+- [x] Established application folder structure
+- [x] Created FastAPI application
+- [x] Configured WebSocket router
+- [x] Implemented WebSocket connection endpoint
+- [x] Implemented client connection acceptance
+- [x] Implemented message receiving
+- [x] Implemented message sending
+- [x] Implemented client disconnection handling
+- [x] Implemented health check endpoint
+- [x] Started service on port 8005
+- [ ] Tested WebSocket communication using a client
+- [ ] Implemented Connection Manager
+- [ ] Added multiple rider and driver connections
+- [ ] Integrated Redis Pub/Sub
+- [ ] Implemented real-time driver location broadcasting
+
+-
