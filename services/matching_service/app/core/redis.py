@@ -1,16 +1,25 @@
 
-import redis
+from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
-redis_client = redis.Redis(
-    host="localhost",
-    port=6379,
-    decode_responses=True,
-)
+router = APIRouter()
 
 
-def check_redis_connection():
+@router.websocket("/ws/{client_id}")
+async def websocket_endpoint(
+    websocket: WebSocket,
+    client_id: str
+):
+    await websocket.accept()
+
+    print(f"Client connected: {client_id}")
+
     try:
-        return redis_client.ping()
-    except redis.RedisError as e:
-        print(f"Redis connection error: {e}")
-        return False
+        while True:
+            message = await websocket.receive_text()
+
+            await websocket.send_text(
+                f"Message received from {client_id}: {message}"
+            )
+
+    except WebSocketDisconnect:
+        print(f"Client disconnected: {client_id}")
