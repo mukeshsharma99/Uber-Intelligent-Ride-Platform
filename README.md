@@ -189,6 +189,8 @@ The platform follows a microservices architecture where individual services hand
 
 **Swagger:** http://127.0.0.1:8005/docs
 
+### WebSocket Service
+
 **WebSocket Endpoint:** `ws://127.0.0.1:8005/ws/{client_id}`
 
 - [x] Created WebSocket Service
@@ -202,10 +204,13 @@ The platform follows a microservices architecture where individual services hand
 - [x] Implemented client disconnection handling
 - [x] Implemented health check endpoint
 - [x] Started service on port 8005
-- [ ] Tested WebSocket communication using a client
-- [ ] Implemented Connection Manager
-- [ ] Added multiple rider and driver connections
+- [x] Tested WebSocket communication using a Python client
+- [x] Implemented Connection Manager
+- [ ] Tested multiple rider and driver connections
+- [ ] Implemented message broadcasting
 - [ ] Integrated Redis Pub/Sub
 - [ ] Implemented real-time driver location broadcasting
-
--
+- [ ] Implemented real-time ride status notifications
+- [ ] Added JWT authentication
+- [ ] Implemented reconnection and error handling
+- [ ] Added Docker support
