@@ -1,6 +1,8 @@
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
+from app.services.connection_manager import manager
+
 router = APIRouter()
 
 
@@ -9,17 +11,17 @@ async def websocket_endpoint(
     websocket: WebSocket,
     client_id: str
 ):
-    await websocket.accept()
-
-    print(f"Client connected: {client_id}")
+    await manager.connect(client_id, websocket)
 
     try:
         while True:
+
             message = await websocket.receive_text()
 
-            await websocket.send_text(
+            await manager.send_message(
+                client_id,
                 f"Message received from {client_id}: {message}"
             )
 
     except WebSocketDisconnect:
-        print(f"Client disconnected: {client_id}")
+        manager.disconnect(client_id)
