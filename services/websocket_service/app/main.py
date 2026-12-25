@@ -1,6 +1,6 @@
 
 from fastapi import FastAPI
-from services.websocket_service.app.routes.websocket import router
+from app.routes.websocket import router
 
 app = FastAPI(
     title="Uber WebSocket Service",
