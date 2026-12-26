@@ -206,7 +206,7 @@ The platform follows a microservices architecture where individual services hand
 - [x] Started service on port 8005
 - [x] Tested WebSocket communication using a Python client
 - [x] Implemented Connection Manager
-- [ ] Tested multiple rider and driver connections
+- [x] Tested multiple rider and driver connections
 - [ ] Implemented message broadcasting
 - [ ] Integrated Redis Pub/Sub
 - [ ] Implemented real-time driver location broadcasting
