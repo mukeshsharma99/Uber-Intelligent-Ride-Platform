@@ -18,9 +18,8 @@ async def websocket_endpoint(
 
             message = await websocket.receive_text()
 
-            await manager.send_message(
-                client_id,
-                f"Message received from {client_id}: {message}"
+            await manager.broadcast(
+                f"Message from {client_id}: {message}"
             )
 
     except WebSocketDisconnect:
