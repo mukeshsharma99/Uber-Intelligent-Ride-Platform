@@ -1,5 +1,5 @@
 
-from fastapi import WebSocket
+from fastapi import WebSocket, WebSocketDisconnect
 
 
 class ConnectionManager:
@@ -29,8 +29,18 @@ class ConnectionManager:
 
     async def broadcast(self, message: str):
 
-        for websocket in list(self.active_connections.values()):
-            await websocket.send_text(message)
+        disconnected_clients = []
+
+        for client_id, websocket in list(self.active_connections.items()):
+
+            try:
+                await websocket.send_text(message)
+
+            except (WebSocketDisconnect, RuntimeError):
+                disconnected_clients.append(client_id)
+
+        for client_id in disconnected_clients:
+            self.disconnect(client_id)
 
 
 manager = ConnectionManager()
