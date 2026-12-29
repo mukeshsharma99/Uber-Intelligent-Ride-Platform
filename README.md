@@ -214,3 +214,9 @@ The platform follows a microservices architecture where individual services hand
 - [ ] Added JWT authentication
 - [ ] Implemented reconnection and error handling
 - [ ] Added Docker support
+
+
+
+
+
+## By : Mukesh Kumar
