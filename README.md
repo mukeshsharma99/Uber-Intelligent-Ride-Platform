@@ -208,7 +208,7 @@ The platform follows a microservices architecture where individual services hand
 - [x] Implemented Connection Manager
 - [x] Tested multiple rider and driver connections
 - [x] Implemented message broadcasting
-- [-] Integrated Redis Pub/Sub
+- [x] Integrated Redis Pub/Sub
 - [ ] Implemented real-time driver location broadcasting
 - [ ] Implemented real-time ride status notifications
 - [ ] Added JWT authentication
@@ -219,4 +219,4 @@ The platform follows a microservices architecture where individual services hand
 
 
 
-## By : Mukesh Kumar
+## By : Mukesh Kumar 
