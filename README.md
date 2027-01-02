@@ -210,7 +210,7 @@ The platform follows a microservices architecture where individual services hand
 - [x] Implemented message broadcasting
 - [x] Integrated Redis Pub/Sub
 - [x] Implemented real-time driver location broadcasting
-- [ ] Implemented real-time ride status notifications
+- [-] Implemented real-time ride status notifications
 - [ ] Added JWT authentication
 - [ ] Implemented reconnection and error handling
 - [ ] Added Docker support
